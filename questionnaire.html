@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthScope | Questionnaire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#1b2b45;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b55,#176b87);color:#fff;padding:22px 6%}
+.brand{font-weight:800;font-size:1.3rem}.brand span{color:#71e0d0}
+main{max-width:850px;margin:35px auto;padding:0 18px 45px}
+.intro{margin-bottom:22px}.intro h1{margin:0 0 8px;color:#102b55}.intro p{color:#68778b;line-height:1.5}
+form{background:#fff;border-radius:18px;padding:28px;box-shadow:0 15px 40px #19365b12}
+fieldset{border:0;border-top:1px solid #e7edf3;padding:22px 0 8px;margin:0}
+legend{font-size:1.15rem;font-weight:800;color:#087f8c;padding:0 12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input,select{width:100%;padding:12px 13px;border:1px solid #cbd6e2;border-radius:9px;background:#fff;font-size:1rem;color:#24364f}
+input:focus,select:focus{outline:2px solid #8bd6d2;border-color:#087f8c}
+button{border:0;background:#087f8c;color:white;padding:15px 24px;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;width:100%;margin-top:18px}
+.small{font-size:.82rem;color:#738198;line-height:1.5}
+@media(max-width:600px){.grid{grid-template-columns:1fr}form{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Health<span>Scope</span> · Lifestyle assessment</div></header>
+<main>
+  <div class="intro"><h1>Your health snapshot</h1><p>Answer each question as accurately as you can. Your responses are used to calculate the wellness scores shown in your dashboard.</p></div>
+  <form method="POST" action="{{ url_for('questionnaire') }}">
+    <fieldset><legend>About you</legend><div class="grid">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" required maxlength="80" placeholder="Your name"></div>
+      <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="1" max="120" required placeholder="Age"></div>
+      <div class="field"><label for="gender">Gender</label><select id="gender" name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+      <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" min="1" max="500" step="0.1" required placeholder="e.g. 65"></div>
+      <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" min="50" max="260" step="0.1" required placeholder="e.g. 165"></div>
+    </div></fieldset>
+    <fieldset><legend>Sleep</legend><div class="grid">
+      <div class="field"><label for="sleep_hours">How many hours do you usually sleep?</label><input id="sleep_hours" name="sleep_hours" type="number" min="0" max="24" step="0.5" value="7" required></div>
+      <div class="field"><label for="sleep_rested">How often do you wake feeling rested?</label><select id="sleep_rested" name="sleep_rested"><option>Always</option><option>Usually</option><option selected>Sometimes</option><option>Rarely</option><option>Never</option></select></div>
+      <div class="field full"><label for="sleep_trouble">How often do you have trouble falling or staying asleep?</label><select id="sleep_trouble" name="sleep_trouble"><option>Never</option><option>Rarely</option><option selected>Sometimes</option><option>Often</option><option>Always</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>Physical activity</legend><div class="grid">
+      <div class="field"><label for="exercise_days">How many days per week do you exercise?</label><select id="exercise_days" name="exercise_days"><option value="0">0 days</option><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></div>
+      <div class="field"><label for="exercise_duration">How long is a typical session?</label><select id="exercise_duration" name="exercise_duration"><option value="more_60">More than 60 minutes</option><option value="30_60">30–60 minutes</option><option value="15_30" selected>15–30 minutes</option><option value="less_15">Less than 15 minutes</option><option value="none">No exercise</option></select></div>
+      <div class="field full"><label for="exercise_type">What type of activity do you usually do?</label><select id="exercise_type" name="exercise_type"><option>Walking</option><option>Yoga</option><option>Running</option><option>Gym</option><option>Sports</option><option>None</option><option>Other</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>Mental wellbeing</legend><div class="grid">
+      <div class="field"><label for="stress_level">How often do you feel stressed?</label><select id="stress_level" name="stress_level"><option>Never</option><option>Rarely</option><option selected>Sometimes</option><option>Often</option><option>Always</option></select></div>
+      <div class="field"><label for="mood_score">How would you rate your mood? (1–10)</label><input id="mood_score" name="mood_score" type="number" min="1" max="10" value="6" required></div>
+      <div class="field full"><label for="hobbies">How many hobbies do you regularly enjoy?</label><select id="hobbies" name="hobbies"><option>Multiple</option><option selected>One</option><option>None</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>Hydration</legend><div class="grid">
+      <div class="field"><label for="water_glasses">How many glasses of water do you drink daily?</label><input id="water_glasses" name="water_glasses" type="number" min="0" max="30" value="6" required></div>
+      <div class="field"><label for="sugary_drinks">How often do you drink sugary drinks?</label><select id="sugary_drinks" name="sugary_drinks"><option>Never</option><option selected>Sometimes</option><option>Often</option><option>Always</option></select></div>
+    </div></fieldset>
+    <fieldset><legend>Screen time and meals</legend><div class="grid">
+      <div class="field"><label for="screen_hours">How many hours of screen time per day?</label><input id="screen_hours" name="screen_hours" type="number" min="0" max="24" step="0.5" value="3" required></div>
+      <div class="field"><label for="meals_per_day">Which best describes your daily meals?</label><select id="meals_per_day" name="meals_per_day"><option value="3_regular">3 regular meals</option><option value="2_sometimes_skip">2 meals / sometimes skip</option><option value="1_often_skip">1 meal / often skip</option><option value="irregular">Irregular meals</option></select></div>
+    </div></fieldset>
+    <p class="small">Your results are generated from the answers you provide. This questionnaire is for general wellness education and is not a medical diagnosis.</p>
+    <button type="submit">Calculate my health dashboard →</button>
+  </form>
+</main>
+</body></html>

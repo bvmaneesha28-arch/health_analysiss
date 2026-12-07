@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthScope | Your Personal Health Dashboard</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
+    header{background:linear-gradient(120deg,#102b55,#176b87);color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-size:1.35rem;font-weight:800;letter-spacing:.4px}.brand span{color:#71e0d0}
+    .hero{max-width:1100px;margin:55px auto;padding:0 24px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+    .eyebrow{color:#078b91;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+    h1{font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;margin:14px 0;color:#102b55}
+    p{line-height:1.7;color:#58677d}.hero p{font-size:1.08rem;max-width:610px}
+    .btn{display:inline-block;background:#087f8c;color:white;text-decoration:none;padding:15px 25px;border-radius:10px;font-weight:700;margin-top:15px;box-shadow:0 8px 20px #087f8c30}
+    .panel{background:white;border-radius:22px;padding:30px;box-shadow:0 18px 45px #19365b14}
+    .circle{width:180px;height:180px;border-radius:50%;margin:8px auto 22px;border:14px solid #d7f3ef;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#102b55}
+    .circle strong{font-size:2.6rem}.circle span{font-size:.85rem;color:#6b7a90}
+    .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pillar{background:#f2f8fb;padding:13px;border-radius:12px;font-weight:700;color:#26435f}
+    .note{max-width:1100px;margin:0 auto 40px;padding:0 24px;font-size:.85rem;color:#7b8798}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;margin:30px auto}header{padding:20px 6%}}
+  </style>
+</head>
+<body>
+<header><div class="brand">Health<span>Scope</span></div><div>Personal wellness insights</div></header>
+<main class="hero">
+  <section>
+    <div class="eyebrow">Understand your everyday health</div>
+    <h1>Small habits.<br>Clearer health insights.</h1>
+    <p>Answer a short lifestyle questionnaire and receive a personalised snapshot of your sleep, physical activity, mental wellbeing, hydration and screen-time habits.</p>
+    <a class="btn" href="{{ url_for('questionnaire') }}">Start health assessment →</a>
+  </section>
+  <aside class="panel">
+    <div class="circle"><strong>15</strong><span>lifestyle questions</span></div>
+    <div class="pillars">
+      <div class="pillar">🌙 Sleep</div><div class="pillar">🏃 Activity</div>
+      <div class="pillar">🧠 Mental wellbeing</div><div class="pillar">💧 Hydration</div>
+      <div class="pillar">📱 Screen time</div><div class="pillar">⚖️ BMI snapshot</div>
+    </div>
+  </aside>
+</main>
+<div class="note">HealthScope is an educational wellness tool, not a medical diagnosis or substitute for professional healthcare advice.</div>
+</body>
+</html>

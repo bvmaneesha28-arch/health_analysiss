@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthScope | Your Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#1b2b45;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b55,#176b87);color:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.3rem;font-weight:800}.brand span{color:#71e0d0}header a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:35px auto;padding:0 18px 50px}.top h1{margin:0;color:#102b55}.top p{color:#68778b;line-height:1.5}
+.overall{background:linear-gradient(120deg,#102b55,#087f8c);color:#fff;border-radius:18px;padding:26px;margin:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.overall strong{font-size:3rem}.overall p{color:#e4f5f7;margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 12px 30px #19365b10}
+.card h2{margin:0 0 15px;color:#102b55;font-size:1.15rem}.scoreline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.score{font-size:2rem;font-weight:800;color:#087f8c}.badge{padding:7px 11px;border-radius:20px;background:#eef6f8;color:#24516a;font-weight:700;font-size:.85rem}
+.track{height:9px;background:#e9eff4;border-radius:20px;overflow:hidden;margin:12px 0 15px}.fill{height:100%;border-radius:20px;background:#087f8c;width:var(--score)}
+.tips{margin:0;padding-left:20px;color:#59697e;line-height:1.6}.bmi{display:flex;gap:15px;align-items:center}.bmi strong{font-size:2.1rem;color:#087f8c}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;text-decoration:none;background:#087f8c;color:#fff;padding:13px 18px;border-radius:9px;font-weight:700}.btn.secondary{background:#e5f0f4;color:#17516a}
+.disclaimer{font-size:.82rem;color:#7b8798;line-height:1.5;margin-top:25px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.overall{align-items:flex-start;flex-direction:column}header{gap:12px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="brand">Health<span>Scope</span></div><a href="{{ url_for('questionnaire') }}">Retake assessment ↗</a></header>
+<main>
+  <section class="top"><h1>Your wellness dashboard{% if data.name %}, {{ data.name }}{% endif %}</h1><p>Here is a snapshot based on the lifestyle answers you submitted.</p></section>
+  <section class="overall">
+    <div><div style="font-weight:700;letter-spacing:1px;text-transform:uppercase">Overall wellness score</div><p>Your combined score across five lifestyle areas</p><span class="badge">{{ data.overall.badge.emoji }} {{ data.overall.badge.label }}</span></div>
+    <strong>{{ data.overall.score }}<span style="font-size:1rem">/100</span></strong>
+  </section>
+  <section class="cards">
+    <article class="card"><h2>⚖️ BMI snapshot</h2><div class="bmi"><strong>{{ data.bmi.value }}</strong><div><b>{{ data.bmi.category }}</b><div style="color:#758398;font-size:.85rem">Body mass index</div></div></div></article>
+    {% for key, title, icon in [('sleep','Sleep','🌙'),('activity','Physical activity','🏃'),('mental','Mental wellbeing','🧠'),('hydration','Hydration','💧'),('screen','Screen time & meals','📱')] %}
+    <article class="card">
+      <h2>{{ icon }} {{ title }}</h2>
+      <div class="scoreline"><span class="score">{{ data[key].score }}<small style="font-size:.9rem;color:#7b8798">/100</small></span><span class="badge">{{ data[key].badge.emoji }} {{ data[key].badge.label }}</span></div>
+      <div class="track"><div class="fill" style="--score:{{ data[key].score }}%"></div></div>
+      {% if data[key].tips %}<ul class="tips">{% for tip in data[key].tips %}<li>{{ tip }}</li>{% endfor %}</ul>{% else %}<p class="tips">Good work. Keep maintaining habits that support your wellbeing.</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  <div class="actions"><a class="btn" href="{{ url_for('questionnaire') }}">Retake questionnaire</a><a class="btn secondary" href="{{ url_for('index') }}">Back to home</a></div>
+  <p class="disclaimer">HealthScope provides general educational wellness information based on self-reported answers. BMI and lifestyle scores are not diagnoses. For personal medical advice, consult a qualified healthcare professional.</p>
+</main>
+</body></html>
